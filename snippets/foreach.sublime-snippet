@@ -1,0 +1,8 @@
+<snippet>
+  <content><![CDATA[ForEach(${1:this.items}, (${2:item}: ${3:string}) => {
+  ${0:Text(item)}
+}, (${2:item}: ${3:string}) => ${2:item})]]></content>
+  <tabTrigger>foreach</tabTrigger>
+  <scope>source.arkts - comment - string</scope>
+  <description>ArkTS: ForEach</description>
+</snippet>

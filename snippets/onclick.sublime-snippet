@@ -1,0 +1,8 @@
+<snippet>
+  <content><![CDATA[.onClick(() => {
+  $0
+})]]></content>
+  <tabTrigger>onclick</tabTrigger>
+  <scope>source.arkts - comment - string</scope>
+  <description>ArkTS: Click handler</description>
+</snippet>

@@ -1,0 +1,5 @@
+* text=auto
+*.sublime-syntax text eol=lf
+*.tmPreferences text eol=lf
+*.sublime-snippet text eol=lf
+*.py text eol=lf

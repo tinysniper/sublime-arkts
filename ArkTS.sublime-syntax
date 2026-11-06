@@ -1,0 +1,194 @@
+%YAML 1.2
+---
+name: ArkTS
+file_extensions: [ets]
+scope: source.arkts
+version: 2
+variables:
+  identifier: '[A-Za-z_$][A-Za-z0-9_$]*'
+contexts:
+  main:
+    - include: comments
+    - include: regular-expressions
+    - include: strings
+    - match: '(@)({{identifier}})'
+      captures:
+        1: punctuation.definition.annotation.arkts
+        2: storage.type.annotation.arkts
+    - match: '\b(struct|class|interface)\s+({{identifier}})'
+      captures:
+        1: storage.type.arkts
+        2: entity.name.type.arkts
+      push: type-declaration
+    - match: '\b(enum|namespace|type)\s+({{identifier}})'
+      captures:
+        1: storage.type.arkts
+        2: entity.name.type.arkts
+    - match: '\b(function)\s+({{identifier}})'
+      captures:
+        1: storage.type.function.arkts
+        2: entity.name.function.arkts
+    - match: '\b(import|export|from|as|default)\b'
+      scope: keyword.control.import.arkts
+    - match: '\b(if|else|switch|case|break|continue|return|throw|try|catch|finally|for|while|do|of|in|await|yield)\b'
+      scope: keyword.control.arkts
+    - match: '\b(let|const|var|public|private|protected|static|readonly|abstract|declare|async|override|get|set)\b'
+      scope: storage.modifier.arkts
+    - match: '\b(new|extends|implements|instanceof|typeof|keyof|void|delete)\b'
+      scope: keyword.operator.word.arkts
+    - match: '\b(string|number|boolean|undefined|null|never|unknown|any|object|bigint|symbol)\b'
+      scope: storage.type.primitive.arkts
+    - match: '\b(true|false)\b'
+      scope: constant.language.arkts
+    - match: '\b(this|super)\b'
+      scope: variable.language.arkts
+    - match: '\b(?:0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*|0[bB][01](?:_?[01])*|0[oO][0-7](?:_?[0-7])*)n?\b|(?:\b[0-9](?:_?[0-9])*(?:\.[0-9](?:_?[0-9])*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?n?\b'
+      scope: constant.numeric.arkts
+    - match: '\$(?:r|rawfile)\b'
+      scope: support.function.arkts
+    - match: '\b[A-Z][A-Za-z0-9_$]*(?=\s*\()'
+      scope: support.function.component.arkts
+    - match: '{{identifier}}(?=\s*\()'
+      scope: variable.function.arkts
+    - match: '\b[A-Z][A-Za-z0-9_$]*\b'
+      scope: support.type.arkts
+    - match: '\{'
+      scope: punctuation.section.block.begin.arkts
+      push: block
+    - match: '\('
+      scope: punctuation.section.group.begin.arkts
+      push: group
+    - match: '\['
+      scope: punctuation.section.brackets.begin.arkts
+      push: brackets
+    - match: '[})\]]'
+      scope: invalid.illegal.stray-bracket.arkts
+    - match: '=>|===|!==|==|!=|<=|>=|\?\.|\?\?|\*\*|&&|\|\||\+\+|--|[-+*/%=<>!&|^~?:]'
+      scope: keyword.operator.arkts
+    - match: '[;,\.]'
+      scope: punctuation.separator.arkts
+    - match: '{{identifier}}'
+      scope: variable.other.readwrite.arkts
+  type-declaration:
+    - match: '\{'
+      scope: punctuation.section.block.begin.arkts
+      set: type-body
+    - match: ';'
+      scope: punctuation.terminator.arkts
+      pop: true
+    - include: main
+  type-body:
+    - meta_scope: meta.class.body.arkts
+    - match: '\}'
+      scope: punctuation.section.block.end.arkts
+      pop: true
+    - match: '^[ \t]*(?:(?:public|private|protected|static|async|override|abstract|get|set)\s+)*({{identifier}})(?=\s*(?:<[^;{}]+>)?\s*\([^;{}]*\)\s*(?::[^{;=]+)?\s*(?:\{|;))'
+      captures:
+        1: entity.name.function.arkts
+    - include: main
+  regular-expressions:
+    # Only start a literal where an expression is expected, not after a value.
+    - match: '(?:(?<=[=(:,\[!&|?;])\s*|(?<=\breturn)\s+|(?<==>)\s*|^\s*)\K/(?![/*])'
+      scope: punctuation.definition.string.begin.arkts
+      push: regular-expression
+  regular-expression:
+    - meta_scope: string.regexp.arkts
+    - match: '\\.'
+      scope: constant.character.escape.regexp
+    - match: '\['
+      scope: punctuation.definition.character-class.begin.regexp
+      push: regular-expression-class
+    - match: '(/)([dgimsuvy]*)'
+      captures:
+        1: punctuation.definition.string.end.arkts
+        2: keyword.other.regexp
+      pop: true
+    - match: '[(){}*+?.|^$]'
+      scope: keyword.operator.regexp
+    - match: '$'
+      pop: true
+  regular-expression-class:
+    - match: '\\.'
+      scope: constant.character.escape.regexp
+    - match: '\]'
+      scope: punctuation.definition.character-class.end.regexp
+      pop: true
+    - match: '$'
+      pop: true
+  block:
+    - meta_scope: meta.block.arkts
+    - match: '\}'
+      scope: punctuation.section.block.end.arkts
+      pop: true
+    - include: main
+  group:
+    - meta_scope: meta.group.arkts
+    - match: '\)'
+      scope: punctuation.section.group.end.arkts
+      pop: true
+    - include: main
+  brackets:
+    - meta_scope: meta.brackets.arkts
+    - match: '\]'
+      scope: punctuation.section.brackets.end.arkts
+      pop: true
+    - include: main
+  comments:
+    - match: '//'
+      scope: punctuation.definition.comment.arkts
+      push:
+        - meta_scope: comment.line.double-slash.arkts
+        - match: '$'
+          pop: true
+    - match: '/\*'
+      scope: punctuation.definition.comment.begin.arkts
+      push:
+        - meta_scope: comment.block.arkts
+        - match: '\*/'
+          scope: punctuation.definition.comment.end.arkts
+          pop: true
+  strings:
+    - match: '"'
+      scope: punctuation.definition.string.begin.arkts
+      push: double-string
+    - match: "'"
+      scope: punctuation.definition.string.begin.arkts
+      push: single-string
+    - match: '`'
+      scope: punctuation.definition.string.begin.arkts
+      push: template-string
+  escapes:
+    - match: '\\.'
+      scope: constant.character.escape.arkts
+  double-string:
+    - meta_scope: string.quoted.double.arkts
+    - include: escapes
+    - match: '"'
+      scope: punctuation.definition.string.end.arkts
+      pop: true
+    - match: '$'
+      pop: true
+  single-string:
+    - meta_scope: string.quoted.single.arkts
+    - include: escapes
+    - match: "'"
+      scope: punctuation.definition.string.end.arkts
+      pop: true
+    - match: '$'
+      pop: true
+  template-string:
+    - meta_scope: string.template.arkts
+    - include: escapes
+    - match: '`'
+      scope: punctuation.definition.string.end.arkts
+      pop: true
+    - match: '\$\{'
+      scope: punctuation.section.interpolation.begin.arkts
+      push: interpolation
+  interpolation:
+    - clear_scopes: 1
+    - meta_scope: meta.interpolation.arkts
+    - match: '\}'
+      scope: punctuation.section.interpolation.end.arkts
+      pop: true
+    - include: main

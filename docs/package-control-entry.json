@@ -1,0 +1,11 @@
+{
+  "name": "ArkTS",
+  "details": "https://github.com/tinysniper/sublime-arkts",
+  "labels": ["language syntax", "snippets"],
+  "releases": [
+    {
+      "sublime_text": ">=4107",
+      "tags": true
+    }
+  ]
+}

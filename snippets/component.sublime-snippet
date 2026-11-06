@@ -1,0 +1,11 @@
+<snippet>
+  <content><![CDATA[@Component
+struct ${1:MyComponent} {
+  build() {
+    ${0:Text('Hello')}
+  }
+}]]></content>
+  <tabTrigger>component</tabTrigger>
+  <scope>source.arkts - comment - string</scope>
+  <description>ArkTS: Component</description>
+</snippet>

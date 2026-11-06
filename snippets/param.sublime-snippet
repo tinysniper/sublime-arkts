@@ -1,0 +1,6 @@
+<snippet>
+  <content><![CDATA[@Param ${1:label}: ${2:string} = ${0:''}]]></content>
+  <tabTrigger>param</tabTrigger>
+  <scope>source.arkts - comment - string</scope>
+  <description>ArkTS: Param property (V2)</description>
+</snippet>

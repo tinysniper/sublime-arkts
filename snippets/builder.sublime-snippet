@@ -1,0 +1,9 @@
+<snippet>
+  <content><![CDATA[@Builder
+${1:content}() {
+  ${0:Text('Hello')}
+}]]></content>
+  <tabTrigger>builder</tabTrigger>
+  <scope>source.arkts - comment - string</scope>
+  <description>ArkTS: Builder method</description>
+</snippet>

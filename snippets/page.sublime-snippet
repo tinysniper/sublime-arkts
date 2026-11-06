@@ -1,0 +1,16 @@
+<snippet>
+  <content><![CDATA[@Entry
+@Component
+struct ${1:Index} {
+  build() {
+    Column() {
+      ${0:Text('Hello ArkTS')}
+    }
+    .width('100%')
+    .height('100%')
+  }
+}]]></content>
+  <tabTrigger>page</tabTrigger>
+  <scope>source.arkts - comment - string</scope>
+  <description>ArkTS: Entry page</description>
+</snippet>

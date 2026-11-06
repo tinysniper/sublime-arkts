@@ -1,0 +1,8 @@
+<snippet>
+  <content><![CDATA[Row({ space: ${1:8} }) {
+  $0
+}]]></content>
+  <tabTrigger>row</tabTrigger>
+  <scope>source.arkts - comment - string</scope>
+  <description>ArkTS: Row layout</description>
+</snippet>
