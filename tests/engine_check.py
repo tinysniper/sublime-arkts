@@ -141,6 +141,11 @@ def run_checks():
             expanded = view.substr(sublime.Region(0, view.size()))
             assert expanded and '${' not in expanded and '$0' not in expanded, path
             result['checks'].append('snippet: ' + path.rsplit('/', 1)[-1])
+        window.run_command('edit_settings', {
+            'base_file': '${packages}/ArkTS/ArkTS.sublime-settings'
+        })
+        assert window.num_groups() == 2, 'Settings should open in split view'
+        result['checks'].append('settings open in split view')
     except Exception as error:
         result['errors'].append(str(error))
     finally:

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "preferences",
+    "children": [
+      {
+        "id": "package-settings",
+        "children": [
+          {
+            "caption": "ArkTS",
+            "children": [
+              {
+                "caption": "Settings",
+                "command": "edit_settings",
+                "args": { "base_file": "${packages}/ArkTS/ArkTS.sublime-settings" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

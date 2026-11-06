@@ -2,7 +2,7 @@
 
 面向 Sublime Text 4 的轻量 ArkTS / ArkUI 语言包，无需 SDK、Node.js 或其他插件。
 
-当前版本：**0.1.0**，采用 MIT 许可证。目前尚未提交 Package Control，暂时使用本地安装包安装。
+当前版本：**0.1.1**，采用 MIT 许可证。目前尚未被 Package Control 收录，暂时使用本地安装包安装。
 
 源码仓库：https://github.com/tinysniper/sublime-arkts
 
@@ -24,6 +24,8 @@
 重开 `.ets` 文件，右下角应显示 **ArkTS**；也可手动通过 **View → Syntax → ArkTS** 选择。
 
 开发时可将源文件夹复制为 `Packages/ArkTS`。两种安装方式二选一，避免同时保留开发目录和安装包。
+
+设置入口：**Preferences → Package Settings → ArkTS → Settings**，或命令面板中的 **Preferences: ArkTS Settings**，以左右分栏显示默认设置和用户覆盖设置。
 
 ## 代码片段
 
@@ -51,7 +53,7 @@
 
 人工验收：打开 `examples/Index.ets`，检查中文注释、组件嵌套、插值和链式调用；在花括号后按回车检查缩进；测试片段占位符及折叠展开。
 
-2026-11-06 已在 Windows 的隔离 Sublime Text 4 build 4200 中通过 41 项实际引擎检查，记录在 `tests/last-engine-result.json`，包括声明符号导航、正则与除法区分、嵌套泛型及多行方法声明。配色由用户的 Color Scheme 决定；尚未人工确认所有主题的视觉效果，未验证 macOS/Linux。
+2026-11-06 已在 Windows 的隔离 Sublime Text 4 build 4200 中通过 42 项实际引擎检查，记录在 `tests/last-engine-result.json`，包括声明符号导航、正则与除法区分、嵌套泛型、多行方法声明及设置分栏打开。配色由用户的 Color Scheme 决定；尚未人工确认所有主题的视觉效果，未验证 macOS/Linux。
 
 ## 当前限制
 

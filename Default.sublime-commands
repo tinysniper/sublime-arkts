@@ -1,0 +1,7 @@
+[
+  {
+    "caption": "Preferences: ArkTS Settings",
+    "command": "edit_settings",
+    "args": { "base_file": "${packages}/ArkTS/ArkTS.sublime-settings" }
+  }
+]

@@ -41,7 +41,8 @@
     "snippet: page.sublime-snippet",
     "snippet: param.sublime-snippet",
     "snippet: row.sublime-snippet",
-    "snippet: state.sublime-snippet"
+    "snippet: state.sublime-snippet",
+    "settings open in split view"
   ],
   "errors": []
 }
