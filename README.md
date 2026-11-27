@@ -57,4 +57,4 @@ Highlighting uses syntax rules. Uppercase calls are highlighted as components or
 
 Type checking, semantic completion, diagnostics, formatting, builds, debugging, and ArkUI previews are outside the scope of this package.
 
-See the [changelog](CHANGELOG.md) and [release notes in Chinese](docs/release.md) for version history and Package Control submission details.
+See the [changelog](CHANGELOG.md), [initial plan](docs/plan.en.md), and [Package Control release guide](docs/release.en.md).

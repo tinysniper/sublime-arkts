@@ -1,5 +1,7 @@
 # ArkTS 首版计划
 
+[English](plan.en.md) · 简体中文
+
 目标：Sublime Text 4 打开 `.ets` 文件即可高亮，并提供常用片段、注释、缩进和原生折叠。
 
 采用独立 `.sublime-syntax`，不依赖 SDK、Node.js 或第三方语法包。当前覆盖 HarmonyOS 常见 ArkTS / ArkUI 写法，不承诺完整语言解析或语义识别。语义补全、诊断、编译、调试不在首版范围。

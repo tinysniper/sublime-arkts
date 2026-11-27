@@ -1,5 +1,7 @@
 # Package Control 发布准备
 
+[English](release.en.md) · 简体中文
+
 包名：`ArkTS`。首个版本：`0.1.0`，准备收录版本：`0.1.1`。目标版本：Sublime Text 4 build 4107 及以上，实际验证版本见测试结果。
 
 本包运行时仅包含语法和配置资源，不运行 Python/Node.js，不连接网络，不要求安装 DevEco Studio。

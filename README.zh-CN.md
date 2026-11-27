@@ -65,4 +65,4 @@
 
 ## 发布
 
-版本变更见 `CHANGELOG.md`，Package Control 发布步骤及待办见 `docs/release.md`。
+参见[更新记录](CHANGELOG.md)、[首版计划](docs/plan.md)和 [Package Control 发布说明](docs/release.md)。
