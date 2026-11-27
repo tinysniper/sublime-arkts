@@ -33,7 +33,7 @@ def main():
         triggers.add(trigger)
         resources.append(path)
     assert len(triggers) == 11
-    resources.extend(ROOT / name for name in ('README.md', 'LICENSE', 'VERSION', 'CHANGELOG.md'))
+    resources.extend(ROOT / name for name in ('README.md', 'README.zh-CN.md', 'LICENSE', 'VERSION', 'CHANGELOG.md'))
     output = ROOT / 'dist' / 'ArkTS.sublime-package'
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output, 'w', ZIP_DEFLATED) as archive:

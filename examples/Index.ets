@@ -1,6 +1,6 @@
 import { router } from '@kit.ArkUI'
 
-// 中文注释：struct、@State 不应被识别为代码
+// Keywords such as struct and @State stay in the comment scope.
 @Entry
 @Component
 struct Index {
