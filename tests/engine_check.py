@@ -60,7 +60,15 @@ def run_checks():
         window = sublime.active_window()
         view = window.new_file()
         view.set_scratch(True)
+        settings = view.settings()
+        editor_preferences = {key: settings.get(key) for key in (
+            'tab_size', 'translate_tabs_to_spaces', 'auto_indent', 'smart_indent',
+            'indent_to_bracket', 'trim_automatic_white_space',
+        )}
         view.assign_syntax('Packages/ArkTS/ArkTS.sublime-syntax')
+        for key, value in editor_preferences.items():
+            assert settings.get(key) == value, 'ArkTS overrides {}'.format(key)
+        result['checks'].append('ArkTS inherits editor preferences')
         view.run_command('append', {'characters': SOURCE})
         cases = [
             ('struct Fake', 'comment.line'),
@@ -109,10 +117,6 @@ def run_checks():
         for name in ('Column', 'Text', 'ForEach', 'JSON', 'Map', 'Promise', 'Fake', 'Hidden'):
             assert name not in names, 'Reference leaked into symbols: {}'.format(name, names)
         result['checks'].append('declaration-only symbol navigation')
-        settings = view.settings()
-        assert settings.get('tab_size') == 2
-        assert settings.get('translate_tabs_to_spaces') is True
-        result['checks'].append('syntax-specific settings')
         view.sel().clear()
         point = SOURCE.index('  @State')
         view.sel().add(sublime.Region(point, point))
@@ -126,11 +130,16 @@ def run_checks():
         assert view.folded_regions(), 'Native folding did not produce a region'
         result['checks'].append('native folding')
         view.run_command('unfold_all')
-        view.run_command('select_all')
-        view.run_command('insert', {'characters': 'Column() {'})
-        view.run_command('insert', {'characters': '\n'})
-        assert view.substr(sublime.Region(0, view.size())).endswith('\n  '), 'Expected two-space indentation'
-        result['checks'].append('newline indentation')
+        settings.set('auto_indent', True)
+        settings.set('smart_indent', True)
+        settings.set('tab_size', 4)
+        for use_spaces, indent in ((True, '    '), (False, '\t')):
+            settings.set('translate_tabs_to_spaces', use_spaces)
+            view.run_command('select_all')
+            view.run_command('insert', {'characters': 'Column() {'})
+            view.run_command('insert', {'characters': '\n'})
+            assert view.substr(sublime.Region(0, view.size())) == 'Column() {\n' + indent
+            result['checks'].append('newline indentation: ' + ('four spaces' if use_spaces else 'tab'))
         snippets = sublime.find_resources('*.sublime-snippet')
         snippets = [path for path in snippets if path.startswith('Packages/ArkTS/')]
         assert len(snippets) == 11, 'Expected 11 installed snippets'

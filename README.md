@@ -4,14 +4,14 @@ English · [简体中文](README.zh-CN.md)
 
 Lightweight ArkTS and ArkUI language support for Sublime Text 4. It requires no SDK, Node.js, or additional plugins.
 
-Version **0.1.1** is available under the MIT license. While Package Control inclusion is pending, install the package manually.
+Version **0.1.2** is available under the MIT license. While Package Control inclusion is pending, install the package manually.
 
 ## Features
 
 - Automatically recognizes `.ets` and `.d.ets` files.
 - Highlights keywords, types, structs, decorators, component calls, strings, template interpolation, numbers, and comments.
 - Supports common nested ArkUI components, chained calls, and V1 and V2 decorators.
-- Provides two-space indentation and supports Sublime Text's comment shortcuts, bracket matching, and code folding.
+- Follows your indentation preferences and supports Sublime Text's comment shortcuts, bracket matching, and code folding.
 - Use **Ctrl+R** (**Cmd+R** on macOS) to navigate to declarations such as structs, classes, interfaces, type aliases, functions, and methods.
 - Highlights regular expression literals in common expression positions, including escapes, character classes, and flags.
 - Includes 11 snippets. Type a prefix and press **Tab** to expand it, then press **Tab** to move between placeholders.
@@ -24,7 +24,7 @@ Version **0.1.1** is available under the MIT license. While Package Control incl
 
 For development, you can instead copy the source folder to `Packages/ArkTS`.
 
-Open **Preferences → Package Settings → ArkTS → Settings**, or run **Preferences: ArkTS Settings** from the Command Palette, to view default and user settings side by side.
+To set preferences just for ArkTS, open **Preferences → Package Settings → ArkTS → Settings** or run **Preferences: ArkTS Settings** from the Command Palette. Add your overrides in the user settings pane.
 
 ## Snippets
 
@@ -49,7 +49,7 @@ The build command validates the XML and JSON resources and packages the snippets
 
 Open [the sample file](examples/Index.ets) to try nested components, template interpolation, chained calls, indentation, snippet placeholders, and folding.
 
-On November 6, 2026, all 42 engine checks passed on Windows with Sublime Text 4 build 4200. Colors depend on your selected color scheme. macOS and Linux have yet to be verified. [Recorded results](tests/last-engine-result.json)
+On November 30, 2026, all 43 engine checks passed on Windows with Sublime Text 4 build 4200. Colors depend on your selected color scheme. macOS and Linux have yet to be verified. [Recorded results](tests/last-engine-result.json)
 
 ## Limitations
 

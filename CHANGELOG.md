@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — 2026-11-30
+
+- Honor the editor's indentation and whitespace preferences in ArkTS files.
+- Include English and Simplified Chinese usage documentation.
+
 ## 0.1.1 — 2026-11-06
 
 - Exclude tests, tools, docs and examples from Git archive installs.

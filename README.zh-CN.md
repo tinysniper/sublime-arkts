@@ -4,7 +4,7 @@
 
 面向 Sublime Text 4 的轻量 ArkTS / ArkUI 语言包，无需 SDK、Node.js 或其他插件。
 
-当前版本：**0.1.1**，采用 MIT 许可证。目前尚未被 Package Control 收录，暂时使用本地安装包安装。
+当前版本：**0.1.2**，采用 MIT 许可证。目前尚未被 Package Control 收录，暂时使用本地安装包安装。
 
 源码仓库：https://github.com/tinysniper/sublime-arkts
 
@@ -13,7 +13,7 @@
 - 自动识别 `.ets`（包括 `.d.ets`）。
 - 关键字、类型、struct、装饰器、组件调用、字符串、模板插值、数字和注释高亮。
 - 支持常见 ArkUI 嵌套与链式调用、V1/V2 装饰器。
-- 两空格缩进、注释快捷键、Sublime 原生括号匹配和缩进折叠。
+- 沿用你的缩进偏好，支持注释快捷键、Sublime 原生括号匹配和缩进折叠。
 - `Ctrl+R`（macOS：`Cmd+R`）导航到 struct、类、接口、类型别名和函数/方法声明，普通组件调用及类型引用不进入列表。
 - 常见表达式位置的正则字面量高亮，支持转义、字符类和标志，不把普通除法识别为正则。
 - 11 个代码片段，输入前缀后按 Tab，按 Tab 切换占位位置。
@@ -27,7 +27,7 @@
 
 开发时可将源文件夹复制为 `Packages/ArkTS`。两种安装方式二选一，避免同时保留开发目录和安装包。
 
-设置入口：**Preferences → Package Settings → ArkTS → Settings**，或命令面板中的 **Preferences: ArkTS Settings**，以左右分栏显示默认设置和用户覆盖设置。
+如需单独设置 ArkTS，打开 **Preferences → Package Settings → ArkTS → Settings**，或在命令面板运行 **Preferences: ArkTS Settings**，然后在用户设置一侧添加自己的配置。
 
 ## 代码片段
 

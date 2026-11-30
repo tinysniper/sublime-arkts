@@ -1,6 +1,7 @@
 {
   "build": "4200",
   "checks": [
+    "ArkTS inherits editor preferences",
     "struct Fake",
     "@Component struct Hidden",
     "@Entry\n",
@@ -27,10 +28,10 @@
     "nested brackets and interpolation recover",
     "division is not a regex",
     "declaration-only symbol navigation",
-    "syntax-specific settings",
     "toggle line comment",
     "native folding",
-    "newline indentation",
+    "newline indentation: four spaces",
+    "newline indentation: tab",
     "snippet: builder.sublime-snippet",
     "snippet: column.sublime-snippet",
     "snippet: component.sublime-snippet",
