@@ -55,7 +55,7 @@
 
 人工验收：打开 `examples/Index.ets`，检查中文注释、组件嵌套、插值和链式调用；在花括号后按回车检查缩进；测试片段占位符及折叠展开。
 
-2026-11-06 已在 Windows 的隔离 Sublime Text 4 build 4200 中通过 42 项实际引擎检查，记录在 `tests/last-engine-result.json`，包括声明符号导航、正则与除法区分、嵌套泛型、多行方法声明及设置分栏打开。配色由用户的 Color Scheme 决定；尚未人工确认所有主题的视觉效果，未验证 macOS/Linux。
+2026-11-30 已在 Windows 的隔离 Sublime Text 4 build 4200 中通过 43 项实际引擎检查，记录在 `tests/last-engine-result.json`。配色由用户的 Color Scheme 决定，尚未验证 macOS/Linux。
 
 ## 当前限制
 
